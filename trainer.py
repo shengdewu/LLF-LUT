@@ -43,7 +43,7 @@ class Trainer:
             # loss
             self.recon = torch.nn.L1Loss().to(self.device)
             # self.recon = CharbonnierLoss().to(self.device)
-            self.lpips = lpips.LPIPS(net='vgg').to(self.device)
+            self.lpips = lpips.LPIPS(net='vgg', model_path=config['path'].get('vgg_model_path', None)).to(self.device)
             # self.halo = Halo_Loss(config['num_lap'])
 
             # optimizer

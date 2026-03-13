@@ -185,7 +185,7 @@ def gaussian_blur(img, kernel_size):
 
 
 def adjust_brightness(img, value=0):
-    if img.dtype in [np.float, np.float32, np.float64, np.float128]:
+    if img.dtype in [np.float16, np.float32, np.float64, np.float128]:
         dtype_min, dtype_max = 0, 1
         dtype = np.float32
     else:
@@ -193,7 +193,7 @@ def adjust_brightness(img, value=0):
         dtype_max = np.iinfo(img.dtype).max
         dtype = np.iinfo(img.dtype)
     
-    result = np.clip(img.astype(np.float)+value, dtype_min, dtype_max).astype(dtype)
+    result = np.clip(img.astype(np.float64)+value, dtype_min, dtype_max).astype(dtype)
     
     return result
     

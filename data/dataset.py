@@ -43,7 +43,7 @@ class ImageDataset_HDRplus_480p(Dataset):
             img_input = cv2.imread(self.set1_input_files[index % len(self.set1_input_files)], -1)[..., ::-1]
             img_expert = Image.open(self.set1_expert_files[index % len(self.set1_expert_files)])
 
-        elif self.mode == "test":
+        else:
             img_name = os.path.split(self.test_input_files[index % len(self.test_input_files)])[-1]
             img_input = cv2.imread(self.test_input_files[index % len(self.test_input_files)], -1)[..., ::-1]
             img_expert = Image.open(self.test_expert_files[index % len(self.test_expert_files)])

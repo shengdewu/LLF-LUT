@@ -8,7 +8,7 @@ gpu_ids: [0]
 dataset:
   name: HDRplus_480p
   random_reverse: true #false
-  dataset_root: /home/dancer/train_datasets/HDRplus
+  dataset_root: /mnt/sda/datasets/HDR+_480p
   n_workers: 8  # per GPU
   batch_size: 1
   crop_size: None
@@ -46,6 +46,7 @@ path:
   pretrain_model: ~
   strict_load: true # false
   resume_state: ~
+  vgg_model_path: /home/thinkbook/.cache/torch/hub/checkpoints/vgg16-397923af.pth
 
 # Training settings
 train:
